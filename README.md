@@ -14,7 +14,7 @@ A responsive emoji memory game with three difficulty levels, player accounts, sa
 3. Open `http://localhost/phpmyadmin/` in your browser.
 4. Choose **Import**, select `database\memory_match.sql` from the project folder, and click **Import**. The script creates the `memory_match` database and its tables.
 5. If your MySQL root account has a password, update the local database settings in `config\database.php` or set the `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` environment variables. The defaults are `127.0.0.1`, `memory_match`, `root`, and an empty password, as in a fresh XAMPP installation.
-6. Visit `http://localhost/memory-match/`.
+ 6. Visit `http://localhost/memory%20match/index.php`.
 7. Create an account to save game scores, view your history, and appear on the leaderboard. You can also play without signing in.
 
 ## How to play
