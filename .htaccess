@@ -1,0 +1,10 @@
+Options -Indexes
+
+<FilesMatch "^(memory_match\.sql|database\.php)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|database)/ - [F,L]
+</IfModule>
