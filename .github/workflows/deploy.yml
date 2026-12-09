@@ -25,11 +25,10 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
-          import json
           from pathlib import Path
 
-          config = Path("config/database.local.php")
-          config.parent.mkdir(parents=True, exist_ok=True)
+          def php_quote(value):
+              return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
           values = {
               "host": os.environ["DB_HOST"],
@@ -38,7 +37,15 @@ jobs:
               "password": os.environ["DB_PASSWORD"],
           }
 
-          content = "<?php\nreturn " + json.dumps(values, indent=4) + ";\n"
+          lines = [
+              f"    '{key}' => {php_quote(value)},"
+              for key, value in values.items()
+          ]
+
+          content = "<?php\nreturn [\n" + "\n".join(lines) + "\n];\n"
+
+          config = Path("config/database.local.php")
+          config.parent.mkdir(parents=True, exist_ok=True)
           config.write_text(content)
           PY
 
